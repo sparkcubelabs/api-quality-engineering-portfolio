@@ -1,4 +1,4 @@
-# Sparkcube Labs — AI-assisted API Quality Engineering
+# Sparkcube Labs - AI-assisted API Quality Engineering
 
 A personal engineering case study in **software quality, local AI integration, performance and reliability**. The project tests a local LLM HTTP API and exposes narrowly scoped engineering evidence to an AI coding assistant via a custom Model Context Protocol (MCP) server.
 
