@@ -1,10 +1,14 @@
 # Architecture and engineering decisions
 
-Sparkcube Labs | AI-assisted API Quality Engineering · baseline: 13 December 2026
+Sparkcube Labs | AI-assisted API Quality Engineering · baseline: 14 December 2026
 
 [Project case study](CASE-STUDY.md) · [Verification evidence](VERIFICATION.md) · [Performance](PERFORMANCE.md) · [MCP security](MCP-SECURITY.md)
 
 ## System context
+
+![Detailed local engineering components and the four hosted CI job groups](diagrams/engineering-architecture.svg)
+
+*All 303 configured CI tests passed in hosted workflow #9 on 14 December 2026 (39 s total). The detailed call graph below defines the individual interfaces.*
 
 ```mermaid
 flowchart LR

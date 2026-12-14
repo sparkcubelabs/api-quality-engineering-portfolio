@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="630" viewBox="0 0 800 630" role="img" aria-labelledby="title desc">
+<title id="title">Hosted CI quality gates</title>
+<desc id="desc">Four independent GitHub Actions jobs: offline contracts and Python monitoring, Postman lint, synthetic HTTP, and MCP. All 303 configured automated tests passed in hosted workflow 9.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+<rect width="800" height="630" rx="12" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#172033">
+<rect x="120" y="16" width="560" height="72" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="400.0" y="47.5" font-size="20" font-weight="600" text-anchor="middle" fill="#172033">GitHub Actions</text>
+<text x="400.0" y="66.5" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">API quality gates · four independent jobs</text>
+<path d="M400 88 V110 H207 V128 M400 110 H593 V128" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M400 110 V310 H207 V326 M400 310 H593 V326" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="24" y="128" width="366" height="156" rx="9" fill="#ecfdf5" stroke="#15803d" stroke-width="1.4"/>
+<text x="207.0" y="173.0" font-size="18" font-weight="600" text-anchor="middle" fill="#172033">Offline contracts</text>
+<text x="207.0" y="192.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">109 Playwright tests</text>
+<text x="207.0" y="211.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">44 Python tests</text>
+<text x="207.0" y="230.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Typecheck + schema checksum</text>
+<text x="207.0" y="249.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">153 automated tests</text>
+<rect x="410" y="128" width="366" height="156" rx="9" fill="#ecfdf5" stroke="#15803d" stroke-width="1.4"/>
+<text x="593.0" y="173.0" font-size="18" font-weight="600" text-anchor="middle" fill="#172033">Postman lint</text>
+<text x="593.0" y="192.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Pinned Postman CLI</text>
+<text x="593.0" y="211.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Collections + environments</text>
+<text x="593.0" y="230.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Strict validation</text>
+<text x="593.0" y="249.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Zero warnings required</text>
+<rect x="24" y="326" width="366" height="156" rx="9" fill="#ecfdf5" stroke="#15803d" stroke-width="1.4"/>
+<text x="207.0" y="371.0" font-size="18" font-weight="600" text-anchor="middle" fill="#172033">Synthetic HTTP</text>
+<text x="207.0" y="390.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">35 integration tests</text>
+<text x="207.0" y="409.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Isolated HTTP simulator</text>
+<text x="207.0" y="428.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Error and stream handling</text>
+<text x="207.0" y="447.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">HTML report</text>
+<rect x="410" y="326" width="366" height="156" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="593.0" y="371.0" font-size="18" font-weight="600" text-anchor="middle" fill="#172033">Local MCP</text>
+<text x="593.0" y="390.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">95 unit/security/transport tests</text>
+<text x="593.0" y="409.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">20 STDIO protocol tests</text>
+<text x="593.0" y="428.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">Locked install + build</text>
+<text x="593.0" y="447.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">115 automated tests</text>
+<path d="M207 482 V502 H400 M593 482 V502 H400 V520" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="24" y="520" width="752" height="94" rx="9" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="400.0" y="553.0" font-size="19" font-weight="600" text-anchor="middle" fill="#172033">303 CI-compatible tests configured</text>
+<text x="400.0" y="572.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">303 passed in hosted workflow #9 · 39 s</text>
+<text x="400.0" y="591.0" font-size="13" font-weight="400" text-anchor="middle" fill="#172033">No dependency on live workstation services</text>
+</g>
+</svg>

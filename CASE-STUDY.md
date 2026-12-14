@@ -2,7 +2,7 @@
 
 **Personal engineering project · Senior QA Automation / SDET portfolio**
 
-Verified engineering baseline: 13 December 2026
+Verified engineering baseline: 14 December 2026
 
 ## Executive summary
 
@@ -12,12 +12,12 @@ A local-first test and reliability platform for an LLM HTTP API. The project com
 | --- | ---: |
 | Distinct automated tests after dashboard follow-up | **341** |
 | Hosted CI-compatible inventory | **303 (88.9%)** |
-| Latest observed hosted workflow (Phase 13) | **Passed in 35 s; 295 configured tests** |
+| Latest observed hosted workflow (#9) | **303/303 passed in 39 s** |
 | Read-only MCP tools | **8** |
 | MCP automated tests | **115** |
 | Postman smoke assertions | **23** |
 
-These are dated project results. The dashboard follow-up added eight locally verified Python cases to the prior 333-test baseline; hosted execution of the enlarged 303-case CI inventory remains pending. The latest hosted workflow result was observed in the Actions summary; individual job logs and artifact contents were not independently inspected. This is a personal lab, not a claim about a commercial production system.
+These are dated project results. The final local regression passed 337 distinct non-inference tests and 23 Postman assertions; four opt-in inference cases retain earlier acceptance evidence. Hosted workflow #9 passed all four jobs and all 303 configured tests, confirmed by its job logs and summary. The two report uploads were confirmed; their contents were not independently inspected. This is a personal lab, not a claim about a commercial production system.
 
 ## Supporting technical material
 
@@ -30,6 +30,10 @@ A locally hosted inference API has different quality risks from a typical determ
 The design separates deterministic validation from real inference, keeps the repository as the source of truth for API definitions, and exposes only bounded metadata to the AI assistant.
 
 ## Architecture
+
+![Sparkcube Labs capability map: AI engineering, MCP, security, quality engineering, observability, CI and infrastructure](diagrams/engineering-capabilities.svg)
+
+*Capability map rather than a runtime call graph. All 303 configured CI tests passed in hosted workflow #9 on 14 December 2026 (39 s total).*
 
 ```mermaid
 flowchart TD
@@ -129,23 +133,22 @@ The Python exporter exposes read-only service metadata and numeric benchmark sum
 
 A live restart exposed two distinct readiness races: a Grafana connection reset and a not-yet-ready Prometheus scrape target. A shared, bounded 90-second verification budget addressed both; the final restart recovered and passed after approximately 30 seconds. Tests also cover persistent unhealthy conditions so that transient tolerance does not turn failures into success.
 
-Automatic startup was observed after reboot and graphical login. A cold backup was imported into fresh isolated volumes, re-exported and compared by file content, UID/GID and mode. SQLite integrity checking succeeded. Full application startup on restored volumes, firing-state alert acceptance, logout/pre-login behavior and independent off-disk backup remain unverified. Subsequent operator-supplied screenshots document all 28 revision 3 panel titles, a corrected HTTP error visualization and the selected 15-minute range. Earlier Prometheus captures show both targets UP and six rules inactive. See [Observability evidence](OBSERVABILITY.md). The separate dashboard follow-up passed all 44 Python tests and monitoring verification; a subsequent direct Prometheus diagnostic passed all 28 panel expressions (67 returned series in total, with expected cardinality and finite values). Exhaustive failure-state rendering and hosted CI for the new cases remain unverified.
+Automatic startup was observed after reboot and graphical login. A cold backup was imported into fresh isolated volumes, re-exported and compared by file content, UID/GID and mode. SQLite integrity checking succeeded. Full application startup on restored volumes, firing-state alert acceptance, logout/pre-login behavior and independent off-disk backup remain unverified. Subsequent operator-supplied screenshots document all 28 revision 3 panel titles, a corrected HTTP error visualization and the selected 15-minute range. Earlier Prometheus captures show both targets UP and six rules inactive. See [Observability evidence](OBSERVABILITY.md). The separate dashboard follow-up passed all 44 Python tests and monitoring verification; a subsequent direct Prometheus diagnostic passed all 28 panel expressions (67 returned series in total, with expected cardinality and finite values). The expanded 44-case Python suite also passed hosted CI. Exhaustive failure-state rendering remains unverified.
 
 ## Final evidence and reproducibility
 
 | Final host gate | Recorded result |
 | --- | --- |
-| MCP Vitest | 115 passed in 5.38 s |
-| Python monitoring tests (Phase 13 baseline) | 36 passed in 528 ms |
-| Python monitoring/dashboard follow-up | 44 passed in 528 ms |
-| Offline Playwright | 109 passed in 563 ms |
-| Synthetic HTTP integration | 35 passed in 1.2 s |
-| Default Playwright | 143 passed in 892 ms |
-| Postman smoke | 23 assertions passed in 200 ms |
+| MCP Vitest | 115 passed in 5.36 s |
+| Python monitoring and dashboard configuration | 44 passed in 527 ms |
+| Offline Playwright | 109 passed in 699 ms |
+| Synthetic HTTP integration | 35 passed in 1.3 s |
+| Default Playwright | 143 passed in 974 ms |
+| Postman smoke | 23 assertions passed in 221 ms |
 | TypeScript, shell syntax, schema checksum, Postman lint | Passed; zero lint errors/warnings |
 | MCP production and full npm audits | Zero reported vulnerabilities at time of audit |
 | Monitoring readiness | Passed |
-| Hosted workflow | Overall success in 35 s; four configured jobs |
+| Hosted workflow | 303/303 passed; four successful jobs in 39 s |
 
 The recorded engineering baseline used Fedora, Node.js, TypeScript, Playwright, Postman, Ajv, Vitest, Python, the MCP SDK, rootless Podman, systemd, Prometheus, Grafana and GitHub Actions. Locked dependencies and pinned CI action revisions support repeatability. The project has a separate development container for API tests; the host MCP project is not part of that container's verification gate.
 
@@ -159,4 +162,4 @@ The recorded engineering baseline used Fedora, Node.js, TypeScript, Playwright, 
 
 ## Publication boundary
 
-This case study is an independently shareable draft derived from the private project. It contains selected aggregate engineering evidence only. Raw reports, private repository links, workspace identifiers, hostnames, user paths, model aliases/digests, credentials and backup contents are deliberately omitted. The implementation repository is kept private. The selected original screenshots are included here for publication review. The screenshots have received a limited visual review, with remaining publication considerations described in [Observability evidence](OBSERVABILITY.md).
+This case study is a shareable record derived from the private project. It contains selected aggregate engineering evidence only. Raw reports, private repository links, workspace identifiers, hostnames, user paths, model aliases/digests, credentials and backup contents are deliberately omitted. The implementation repository is kept private. The selected original screenshots are included here for publication review. The screenshots have received a limited visual review, with remaining publication considerations described in [Observability evidence](OBSERVABILITY.md).

@@ -4,19 +4,19 @@ A personal engineering case study in **software quality, local AI integration, p
 
 ## Results at a glance
 
-Recorded baseline: **13 December 2026**.
+Recorded acceptance baseline: **14 December 2026**.
 
 | Engineering result | Recorded evidence |
 | --- | ---: |
 | Distinct automated tests | 341 |
 | CI-compatible inventory | 303 (88.9%) |
-| Latest observed hosted workflow | Passed in 35 s (295 configured tests at that baseline) |
+| Latest observed hosted workflow | 303/303 tests passed in 39 s (workflow #9) |
 | Custom read-only MCP tools | 8 |
 | MCP unit, security and protocol tests | 115 |
 | Grafana dashboard panels / direct query checks | 28 / 28 passed |
 | Postman smoke assertions | 23 passed |
 
-The eight additional dashboard tests passed locally after the last hosted run; hosted acceptance of the expanded inventory is pending. Counts are not code coverage. Manual query checks, benchmark cases and Postman assertions are counted separately.
+The final local regression passed 337 distinct non-inference tests and 23 Postman assertions. Four opt-in inference tests and two benchmark cases retain earlier acceptance evidence. The expanded hosted inventory passed all four CI jobs; individual test counts were checked against the workflow logs. Counts are not code coverage. Manual query checks, benchmark cases and Postman assertions are counted separately.
 
 ## Explore the project
 
@@ -31,20 +31,11 @@ The eight additional dashboard tests passed locally after the last hosted run; h
 
 ## Architecture overview
 
-```mermaid
-flowchart LR
-    C[Local AI assistant] -->|STDIO| M[Read-only MCP]
-    C --> O[Ollama API]
-    T[Postman and Playwright] --> O
-    T --> E[Local test and benchmark evidence]
-    M --> E
-    M --> A[Approved API metadata]
-    M --> H[Loopback health endpoints]
-    O --> P[Exporter and Prometheus]
-    E --> P
-    P --> G[Grafana]
-    S[Committed source and fixtures] --> CI[Hosted offline and synthetic CI]
-```
+![Local-first API quality engineering: Cline, Ollama, read-only MCP, API testing, observability and isolated hosted CI](diagrams/system-overview.svg)
+
+*All 303 configured CI tests passed in hosted workflow #9 on 14 December 2026 (39 s total).*
+
+See [architecture and decisions](ARCHITECTURE.md) for the detailed Mermaid call graph and test lifecycle.
 
 ## Observability in practice
 

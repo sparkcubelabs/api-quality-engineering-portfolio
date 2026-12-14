@@ -1,6 +1,6 @@
 # MCP engineering and security case study
 
-Sparkcube Labs | verified baseline: 13 December 2026
+Sparkcube Labs | verified baseline: 14 December 2026
 
 [Project case study](CASE-STUDY.md) · [Architecture](ARCHITECTURE.md) · [Verification evidence](VERIFICATION.md)
 
@@ -52,7 +52,7 @@ The existing tool interface provides no shell execution, mutation, arbitrary URL
 
 ## Verification
 
-The 115 MCP tests include 95 unit/transport/security cases and 20 STDIO integration cases. The final host run took 5.38 seconds and passed. Synthetic fixtures cover rejected arguments, unknown tools, unsafe links, malformed reports, redaction, redirects, disconnects, timeouts, oversized responses, stale scrape timestamps and overlapping monitoring calls. Both legacy and modern STDIO negotiation passed in the protocol suite. Five operator-reported Cline scenarios returned expected results across all eight tools.
+The 115 MCP tests include 95 unit/transport/security cases and 20 STDIO integration cases. The final host run took 5.36 seconds and passed; hosted workflow #9 also passed all 115 tests in 8.70 seconds (Vitest duration). Synthetic fixtures cover rejected arguments, unknown tools, unsafe links, malformed reports, redaction, redirects, disconnects, timeouts, oversized responses, stale scrape timestamps and overlapping monitoring calls. Both legacy and modern STDIO negotiation passed in the protocol suite. Five operator-reported Cline scenarios returned expected results across all eight tools.
 
 The production and full npm audits reported zero vulnerabilities at the recorded baseline. This is targeted regression coverage, not penetration testing or an exhaustive security proof. The MCP process runs under the user's account; additional isolation is a possible future improvement, not a current guarantee.
 
